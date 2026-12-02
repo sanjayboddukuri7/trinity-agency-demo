@@ -64,7 +64,7 @@ export const AGENCIES: Agency[] = [
       text: 'We run SEO, social media and Google & Meta ads for growing brands, and we report every rupee in plain language.',
       cta: 'Get a free audit',
     },
-    theme: { bg: '#FFFFFF', text: '#111827', muted: '#4B5563', accent: '#E11D48', accentText: '#FFFFFF', card: '#FFFFFF', line: '#E5E7EB', soft: '#FFF1F3', display: '"Space Grotesk", Inter, sans-serif' },
+    theme: { bg: '#F3F0EA', text: '#111111', muted: '#5A5753', accent: '#FF3D1F', accentText: '#FFFFFF', card: '#FFFFFF', line: '#DDD8CE', soft: '#E9E4DA', display: 'Archivo, "Inter Tight", sans-serif' },
     stats: [{ v: '140+', l: 'brands grown' }, { v: '₹12 Cr', l: 'ad spend managed' }, { v: '3.8x', l: 'average return on ads' }, { v: '92%', l: 'clients stay 1 year+' }],
     clients: ['Rangoli Fashions', 'Pulse Fitness', 'Green Meadows', 'SpeakUp Academy', 'Spice Route', 'UrbanNest'],
     services: [
@@ -139,7 +139,7 @@ export const AGENCIES: Agency[] = [
       text: 'Web apps, mobile apps and dashboards for startups and growing businesses. Designed, built and launched by one senior team.',
       cta: 'Estimate your project',
     },
-    theme: { bg: '#0A0F1C', text: '#E5E9F0', muted: '#98A2B3', accent: '#38BDF8', accentText: '#04121F', card: '#111827', line: '#1F2937', soft: '#151E2E', display: '"Space Grotesk", Inter, sans-serif', dark: true },
+    theme: { bg: '#06080D', text: '#E8ECF3', muted: '#8B95A7', accent: '#5B8CFF', accentText: '#FFFFFF', card: '#0D1119', line: '#1A2130', soft: '#111724', display: '"Inter Tight", Inter, sans-serif', dark: true },
     stats: [{ v: '85+', l: 'products launched' }, { v: '9 yrs', l: 'building software' }, { v: '4.9★', l: 'average client rating' }, { v: '30', l: 'engineers & designers' }],
     clients: ['PayFlow', 'TicketMint', 'MediQuick', 'FarmLink', 'EduNest', 'ShipRight'],
     services: [
@@ -296,7 +296,7 @@ export const AGENCIES: Agency[] = [
       text: 'From 15-second reels to full ad films: concept, shoot and edit, handled by one crew.',
       cta: 'Watch our reel',
     },
-    theme: { bg: '#0C0C0C', text: '#F5F5F4', muted: '#A8A29E', accent: '#FACC15', accentText: '#1C1917', card: '#161616', line: '#292524', soft: '#1C1B1A', display: '"Playfair Display", Georgia, serif', dark: true },
+    theme: { bg: '#0A0A0A', text: '#F2EFE9', muted: '#9C968C', accent: '#F2B705', accentText: '#141110', card: '#141414', line: '#262422', soft: '#1A1918', display: 'Anton, Impact, sans-serif', dark: true },
     stats: [{ v: '320+', l: 'films produced' }, { v: '45M', l: 'views on client videos' }, { v: '18', l: 'cities shot in' }, { v: '48 h', l: 'reel turnaround' }],
     clients: ['Zesty Foods', 'Aura Skincare', 'Saarthi Bank', 'Pulse Fitness', 'NovaPhones', 'TechFest'],
     services: [

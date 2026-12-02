@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, MapPin, Menu, Phone, Quote, Send, X } from 'lucide-react';
 import { AGENCIES, type Agency, type Case } from './agencies';
 import { Estimator, Pricing, Reel } from './Extras';
 import { ProjectArt } from './ProjectArt';
-import { ICONS, Logo, PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
+import { AgencyHero, AgencyProcess, AgencyServices, AgencyTeam, AgencyVoices, AgencyWork } from './Designs';
+import { Logo, PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const neighbours = (a: Agency) => {
   const i = AGENCIES.findIndex(x => x.slug === a.slug);
@@ -78,46 +78,6 @@ function Footer({ agency }: { agency: Agency }) {
 
 /* ================================================================ sections */
 
-function Hero({ agency, onCta }: { agency: Agency; onCta: () => void }) {
-  const [a, b] = agency.work;
-  return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(45% 55% at 85% 25%, color-mix(in srgb, ${agency.theme.accent} 22%, transparent), transparent 70%)` }} />
-      <div className="wrap relative pt-12 sm:pt-20 pb-16 sm:pb-24 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-accent" /> {agency.hero.eyebrow} · {agency.city}
-          </span>
-          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="mt-6 font-display text-[44px] sm:text-[68px] leading-[1.02] font-bold tracking-tight">
-            {agency.hero.title} <span className="text-accent">{agency.hero.highlight}</span>
-          </motion.h1>
-          <p className="mt-6 text-lg text-muted max-w-xl">{agency.hero.text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={onCta} className="btn-accent h-12 px-6">{agency.hero.cta} <ArrowRight className="w-4 h-4" /></button>
-            <button onClick={() => scrollToId('work')} className="btn-line h-12 px-6">See our work</button>
-          </div>
-        </div>
-        <div className="relative h-[340px] sm:h-[420px]" aria-hidden>
-          <motion.div initial={{ opacity: 0, y: 20, rotate: -4 }} animate={{ opacity: 1, y: 0, rotate: -4 }} transition={{ delay: 0.2, duration: 0.6 }}
-            className="absolute left-0 top-0 w-[78%] rounded-3xl overflow-hidden shadow-2xl">
-            <ProjectArt kind={a.art} colors={a.colors} title={a.title} className="h-56 sm:h-64" />
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20, rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 3 }} transition={{ delay: 0.35, duration: 0.6 }}
-            className="absolute right-0 bottom-0 w-[70%] rounded-3xl overflow-hidden shadow-2xl">
-            <ProjectArt kind={b.art} colors={b.colors} title={b.title} className="h-48 sm:h-56" />
-          </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 }}
-            className="absolute left-2 bottom-6 rounded-2xl bg-card border border-line px-4 py-3 shadow-xl">
-            <div className="font-display text-2xl font-bold text-accent">{agency.stats[0].v}</div>
-            <div className="text-xs text-muted">{agency.stats[0].l}</div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Clients({ agency }: { agency: Agency }) {
   const row = [...agency.clients, ...agency.clients];
   return (
@@ -137,58 +97,6 @@ function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string;
       <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-tight">{title}</h2>
       {text && <p className="mt-3 text-lg text-muted">{text}</p>}
     </Reveal>
-  );
-}
-
-function WorkCard({ agency, c, big = false }: { agency: Agency; c: Case; big?: boolean }) {
-  return (
-    <a href={`#/${agency.slug}/work/${c.slug}`} className="group block h-full rounded-3xl overflow-hidden border border-line bg-card">
-      <div className="overflow-hidden">
-        <ProjectArt kind={c.art} colors={c.colors} title={c.title} className={`${big ? 'h-72' : 'h-60'} group-hover:scale-[1.03] transition-transform duration-500`} />
-      </div>
-      <div className="p-6">
-        <div className="flex items-center justify-between gap-3 text-xs font-semibold">
-          <span className="text-accent uppercase tracking-[0.14em]">{c.category}</span>
-          <span className="text-muted">{c.client}</span>
-        </div>
-        <h3 className="mt-2 font-display text-2xl font-bold leading-snug">{c.title}</h3>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-          {c.results.slice(0, 2).map(r => <span key={r.l} className="text-sm"><b className="text-fg">{r.v}</b> <span className="text-muted">{r.l}</span></span>)}
-        </div>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">Read case study <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
-      </div>
-    </a>
-  );
-}
-
-function Work({ agency }: { agency: Agency }) {
-  const [cat, setCat] = useState('All');
-  const filter = agency.extra === 'filter';
-  const list = agency.work.filter(c => cat === 'All' || c.category === cat);
-  return (
-    <section id="work" className="py-20 sm:py-24 scroll-mt-16">
-      <div className="wrap">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <SectionHead eyebrow="Selected work" title="Results we are proud of" />
-          {filter && (
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter work">
-              {['All', ...agency.workCategories].map(c => (
-                <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
-                  className={`h-10 px-4 rounded-full text-sm font-medium border transition-colors ${cat === c ? 'bg-accent text-on-accent border-transparent' : 'border-line hover:bg-soft'}`}>{c}</button>
-              ))}
-            </div>
-          )}
-        </div>
-        <div key={cat} className="mt-10 grid md:grid-cols-2 gap-5">
-          {list.map((c, i) => (
-            <motion.div key={c.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-              className={!filter && i === 0 && list.length % 2 === 1 ? 'md:col-span-2' : ''}>
-              <WorkCard agency={agency} c={c} big={!filter && i === 0 && list.length % 2 === 1} />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -282,6 +190,7 @@ export function AgencyPage({ agency }: { agency: Agency }) {
   useTheme(agency.theme);
   const { index, prev, next } = neighbours(agency);
   const [prefill, setPrefill] = useState('');
+  const [cat, setCat] = useState('All');
   useEffect(() => { document.title = `${agency.name} · Agency (Prototype)`; }, [agency]);
   const toContact = (msg: string) => { setPrefill(msg); setTimeout(() => scrollToId('contact'), 50); };
   const heroCta = () => scrollToId(agency.extra === 'pricing' ? 'audit' : agency.extra === 'estimator' ? 'estimator' : agency.extra === 'reel' ? 'reel' : 'contact');
@@ -291,99 +200,26 @@ export function AgencyPage({ agency }: { agency: Agency }) {
       <PrototypeBar agency={agency} index={index} total={AGENCIES.length} prev={prev} next={next} />
       <Header agency={agency} />
       <main>
-        <Hero agency={agency} onCta={heroCta} />
+        <AgencyHero agency={agency} onCta={heroCta} />
         <Clients agency={agency} />
-
-        <section className="wrap py-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {agency.stats.map((s, i) => (
-            <Reveal key={s.l} delay={i * 0.05} className="rounded-3xl border border-line bg-card p-6">
-              <div className="font-display text-4xl sm:text-5xl font-bold text-accent">{s.v}</div>
-              <div className="mt-1 text-sm text-muted">{s.l}</div>
-            </Reveal>
-          ))}
-        </section>
-
-        <section id="services" className="py-16 sm:py-20 scroll-mt-16">
-          <div className="wrap">
-            <SectionHead eyebrow="Services" title="What we do" />
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {agency.services.map((s, i) => {
-                const Icon = ICONS[s.icon];
-                return (
-                  <Reveal key={s.title} delay={i * 0.05} className="h-full">
-                    <div className="h-full rounded-3xl border border-line bg-card p-6 hover:border-accent transition-colors">
-                      <span className="w-12 h-12 rounded-2xl bg-accent text-on-accent grid place-items-center"><Icon className="w-5 h-5" /></span>
-                      <h3 className="mt-5 font-display text-2xl font-bold">{s.title}</h3>
-                      <p className="mt-2 text-muted text-[15px]">{s.text}</p>
-                      <ul className="mt-4 space-y-1.5 text-sm">
-                        {s.points.map(p => <li key={p} className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-accent shrink-0" />{p}</li>)}
-                      </ul>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
+        {(agency.slug === 'creative' || agency.slug === 'production') && (
+          <section className="wrap py-14 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {agency.stats.map((s, i) => (
+              <Reveal key={s.l} delay={i * 0.05}>
+                <div className="font-display text-5xl sm:text-6xl text-accent">{s.v}</div>
+                <div className="mt-1 text-sm text-muted">{s.l}</div>
+              </Reveal>
+            ))}
+          </section>
+        )}
+        <AgencyServices agency={agency} />
         {agency.extra === 'pricing' && <Pricing onPick={toContact} />}
         {agency.extra === 'estimator' && <Estimator onSend={toContact} />}
         {agency.extra === 'reel' && <Reel onPick={toContact} />}
-
-        <Work agency={agency} />
-
-        <section id="process" className="py-20 sm:py-24 bg-soft scroll-mt-16">
-          <div className="wrap">
-            <SectionHead eyebrow="How we work" title="A clear process, no surprises" />
-            <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {agency.process.map((p, i) => (
-                <Reveal key={p.t} delay={i * 0.06} className="h-full">
-                  <li className="h-full rounded-3xl bg-card border border-line p-6 list-none">
-                    <div className="font-display text-5xl font-bold text-accent">{String(i + 1).padStart(2, '0')}</div>
-                    <h3 className="mt-3 text-xl font-bold">{p.t}</h3>
-                    <p className="mt-2 text-muted text-[15px]">{p.d}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="py-20 sm:py-24">
-          <div className="wrap">
-            <SectionHead eyebrow="Testimonials" title="What our clients say" />
-            <div className="mt-10 grid md:grid-cols-3 gap-5">
-              {agency.testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.06} className="h-full">
-                  <figure className="h-full rounded-3xl border border-line bg-card p-7 flex flex-col">
-                    <Quote className="w-7 h-7 text-accent" />
-                    <blockquote className="mt-4 text-lg flex-1">“{t.text}”</blockquote>
-                    <figcaption className="mt-6 text-sm"><b>{t.name}</b><div className="text-muted">{t.role}</div></figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="team" className="py-20 sm:py-24 bg-soft scroll-mt-16">
-          <div className="wrap">
-            <SectionHead eyebrow="Team" title="The people behind the work" />
-            <div className={`mt-10 grid grid-cols-2 ${agency.team.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4`}>
-              {agency.team.map((m, i) => (
-                <Reveal key={m.name} delay={i * 0.05}>
-                  <div className="rounded-3xl bg-card border border-line p-6 text-center">
-                    <div className="mx-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full grid place-items-center font-display text-2xl font-bold text-on-accent"
-                      style={{ background: `linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000))` }} role="img" aria-label={`${m.name} (illustrated avatar)`}>{m.initials}</div>
-                    <div className="mt-4 font-semibold">{m.name}</div>
-                    <div className="text-sm text-muted">{m.role}</div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
+        <AgencyWork agency={agency} cat={cat} setCat={setCat} />
+        <AgencyProcess agency={agency} />
+        <AgencyVoices agency={agency} />
+        <AgencyTeam agency={agency} />
         <Faq agency={agency} />
         <Contact agency={agency} prefill={prefill} />
       </main>
