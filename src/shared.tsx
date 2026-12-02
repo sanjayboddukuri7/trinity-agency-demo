@@ -8,7 +8,7 @@ import type { Agency, Theme } from './agencies';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Agency Website')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Agency (Prototype) and would like a website for my agency.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Agency (Prototype) and would like a website for my agency.`)}`;
 
 /* ---------- routing: "#/software/work/mediquick-app" -> ["software", "work", "mediquick-app"] ---------- */
 

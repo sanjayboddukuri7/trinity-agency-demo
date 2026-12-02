@@ -1,4 +1,4 @@
-# Trinity Agency (Prototype)
+# Agency (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what an agency website is** and shows **4 sample agency websites**.
 

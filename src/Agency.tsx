@@ -282,7 +282,7 @@ export function AgencyPage({ agency }: { agency: Agency }) {
   useTheme(agency.theme);
   const { index, prev, next } = neighbours(agency);
   const [prefill, setPrefill] = useState('');
-  useEffect(() => { document.title = `${agency.name} · Trinity Agency (Prototype)`; }, [agency]);
+  useEffect(() => { document.title = `${agency.name} · Agency (Prototype)`; }, [agency]);
   const toContact = (msg: string) => { setPrefill(msg); setTimeout(() => scrollToId('contact'), 50); };
   const heroCta = () => scrollToId(agency.extra === 'pricing' ? 'audit' : agency.extra === 'estimator' ? 'estimator' : agency.extra === 'reel' ? 'reel' : 'contact');
 
