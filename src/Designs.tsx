@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform }
 import { ArrowRight, ArrowUpRight, Check, Play, Plus } from 'lucide-react';
 import type { Agency, Case } from './agencies';
 import { ProjectArt } from './ProjectArt';
+import { PeopleList, QuoteWall } from './trinity/deep';
 import { CountUp, reducedMotion, scrollToId, useHorizontal } from './trinity/kit';
 
 /* Each agency gets its own hero, services, work and process layouts. */
@@ -404,20 +405,11 @@ export function AgencyProcess({ agency }: { agency: Agency }) {
 /* ================================================================== VOICES & TEAM */
 
 export function AgencyVoices({ agency }: { agency: Agency }) {
-  const [i, setI] = useState(0);
-  useEffect(() => { if (reducedMotion()) return; const t = setInterval(() => setI(x => (x + 1) % agency.testimonials.length), 6000); return () => clearInterval(t); }, [agency]);
-  const t = agency.testimonials[i];
   return (
     <section className="py-28">
-      <div className="wrap max-w-5xl">
-        <span className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Clients say</span>
-        <AnimatePresence mode="wait">
-          <motion.figure key={i} initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -20, filter: 'blur(6px)' }} transition={{ duration: 0.6 }}>
-            <blockquote className="mt-6 font-display text-3xl sm:text-5xl leading-[1.12]">“{t.text}”</blockquote>
-            <figcaption className="mt-6 text-muted"><b className="text-fg">{t.name}</b> · {t.role}</figcaption>
-          </motion.figure>
-        </AnimatePresence>
-        <div className="mt-8 flex gap-2">{agency.testimonials.map((_, k) => <button key={k} onClick={() => setI(k)} aria-label={`Quote ${k + 1}`} className={'h-1.5 rounded-full transition-all ' + (k === i ? 'w-10 bg-accent' : 'w-4 bg-line')} />)}</div>
+      <div className="wrap">
+        <Head kicker="Clients say" title="Kind words from people we've built for." />
+        <div className="mt-12"><QuoteWall items={agency.testimonials} /></div>
       </div>
     </section>
   );
@@ -428,14 +420,7 @@ export function AgencyTeam({ agency }: { agency: Agency }) {
     <section id="team" className="py-24 border-t border-line scroll-mt-16">
       <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-12">
         <Head kicker="Team" title="Small team. Senior people." />
-        <ul className="border-t border-line">
-          {agency.team.map((m, k) => (
-            <motion.li key={m.name} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.06, duration: 0.6, ease }} className="group flex items-center justify-between gap-4 py-5 border-b border-line">
-              <span className="font-display text-2xl sm:text-3xl group-hover:translate-x-2 transition-transform">{m.name}</span>
-              <span className="text-muted text-right">{m.role}</span>
-            </motion.li>
-          ))}
-        </ul>
+        <PeopleList people={agency.team} />
       </div>
     </section>
   );

@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, MapPin, Menu, Phone, Quote, Send, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Mail, MapPin, Menu, Phone, Quote, Send, X } from 'lucide-react';
 import { AGENCIES, type Agency, type Case } from './agencies';
 import { Estimator, Pricing, Reel } from './Extras';
 import { ProjectArt } from './ProjectArt';
 import { AgencyHero, AgencyProcess, AgencyServices, AgencyTeam, AgencyVoices, AgencyWork } from './Designs';
+import { FaqCards } from './trinity/deep';
 import { Logo, PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const neighbours = (a: Agency) => {
@@ -101,24 +102,11 @@ function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string;
 }
 
 function Faq({ agency }: { agency: Agency }) {
-  const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="py-20 sm:py-24">
       <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
         <SectionHead eyebrow="FAQ" title="Questions clients ask" text="Still unsure? Ask us anything on a free call." />
-        <div className="space-y-3">
-          {agency.faqs.map((f, i) => {
-            const on = open === i;
-            return (
-              <div key={f.q} className="rounded-2xl border border-line bg-card">
-                <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} className="w-full flex items-center justify-between gap-4 p-5 text-left font-semibold">
-                  {f.q}<ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${on ? 'rotate-180' : ''}`} />
-                </button>
-                {on && <p className="px-5 pb-5 -mt-1 text-muted">{f.a}</p>}
-              </div>
-            );
-          })}
-        </div>
+        <FaqCards items={agency.faqs} />
       </div>
     </section>
   );
@@ -161,7 +149,7 @@ function Contact({ agency, prefill }: { agency: Agency; prefill: string }) {
             <button onClick={() => setSent('')} className="btn-line mt-6">Send another enquiry</button>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="rounded-3xl bg-card border border-line p-6 sm:p-8 space-y-4">
+          <form onSubmit={submit} noValidate className="relative rounded-3xl bg-card border border-line p-6 sm:p-8 space-y-4 shadow-[0_40px_90px_-40px_var(--accent)] ring-1 ring-accent/15">
             <div className="grid sm:grid-cols-2 gap-4">
               <label className="block text-sm font-medium">Name<input value={f.name} onChange={e => setF({ ...f, name: e.target.value })} className={`${field} mt-1.5`} autoComplete="name" /></label>
               <label className="block text-sm font-medium">Email<input type="email" value={f.email} onChange={e => setF({ ...f, email: e.target.value })} className={`${field} mt-1.5`} autoComplete="email" /></label>
